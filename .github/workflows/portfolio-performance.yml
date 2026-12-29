@@ -1,7 +1,7 @@
-name: Local portfolio Lighthouse
+name: Live Vercel Lighthouse
 on:
   push:
-    branches: [performance-optimization]
+    branches: [audit-live-160770b]
 permissions:
   contents: read
 jobs:
@@ -9,26 +9,19 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm ci --no-audit --no-fund
-      - run: npm test && npm run build
-      - name: Audit the local build
+      - name: Audit production
         run: |
           npm install --prefix "$RUNNER_TEMP/lh" lighthouse@12.8.2 --no-audit --no-fund
-          npm run preview -- --port 4191 --strictPort &
-          curl -fsS --retry 10 --retry-connrefused http://127.0.0.1:4191/ -o /dev/null
           mkdir reports
           cd reports
           for n in 1 2 3 4 5; do
             for device in mobile desktop; do
               flags=()
               if [[ "$device" = desktop ]]; then flags+=(--preset=desktop); fi
-              "$RUNNER_TEMP/lh/node_modules/.bin/lighthouse" http://127.0.0.1:4191/ "${flags[@]}" --quiet --chrome-flags="--headless --no-sandbox" --only-categories=performance,accessibility,best-practices,seo --output=json --output=html --output-path="./$device-$n"
+              "$RUNNER_TEMP/lh/node_modules/.bin/lighthouse" https://insight-weaver-ds.vercel.app/ "${flags[@]}" --quiet --chrome-flags="--headless --no-sandbox" --only-categories=performance,accessibility,best-practices,seo --output=json --output=html --output-path="./$device-$n"
               jq -c '[.configSettings.formFactor,.categories.performance.score,.environment.benchmarkIndex,.audits["total-blocking-time"].numericValue,.runWarnings]' "$device-$n.report.json"
             done
           done
