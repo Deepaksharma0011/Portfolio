@@ -1,12 +1,8 @@
-import { motion } from "framer-motion";
 
 const Footer = () => {
   return (
-    <motion.footer
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: false, margin: "-50px" }}
-      transition={{ duration: 0.5 }}
+    <footer
+      data-reveal=""
       className="py-8 border-t border-border"
     >
       <div className="container mx-auto px-4 md:px-6">
@@ -15,11 +11,11 @@ const Footer = () => {
             © {new Date().getFullYear()} Deepak Sharma. All rights reserved.
           </p>
           <p className="text-muted-foreground text-sm">
-            Built with passion for data ❤️
+            <a className="hover:underline" href="https://github.com/Deepaksharma0011?tab=overview">View my GitHub activity ↗</a>
           </p>
         </div>
       </div>
-    </motion.footer>
+    </footer>
   );
 };
 

@@ -1,19 +1,14 @@
-import { motion } from "framer-motion";
 import { GraduationCap, Target, Sparkles } from "lucide-react";
-import profilePhoto from "@/assets/deepak-headshot.png";
+import profilePhoto from "@/assets/headshot.webp";
 
-const viewport = { once: false, margin: "-100px" };
 
 const AboutSection = () => {
   return (
     <section id="about" className="py-20 md:py-32 bg-secondary/30">
       <div className="container mx-auto px-4 md:px-6">
         <div className="max-w-6xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={viewport}
-            transition={{ duration: 0.6 }}
+          <div
+            data-reveal=""
             className="text-center mb-16"
           >
             <span className="text-primary text-sm font-semibold uppercase tracking-wider">
@@ -22,44 +17,36 @@ const AboutSection = () => {
             <h2 className="text-3xl md:text-4xl font-bold text-foreground mt-2">
               Get to Know Me
             </h2>
-          </motion.div>
+          </div>
 
           <div className="grid md:grid-cols-2 gap-12 items-center">
-            <motion.div
-              initial={{ opacity: 0, x: -50, rotate: -2 }}
-              whileInView={{ opacity: 1, x: 0, rotate: 0 }}
-              viewport={viewport}
-              transition={{ duration: 0.7, delay: 0.2, ease: "easeOut" }}
+            <div
+              data-reveal=""
             >
-              <motion.div
+              <div
                 className="relative"
-                animate={{ y: [0, -12, 0] }}
-                transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-                whileHover={{ scale: 1.03 }}
+                data-rise=""
+                data-lift=""
               >
                 <div className="absolute inset-0 rounded-2xl bg-primary/30 blur-2xl -z-10" />
                 <div className="w-full aspect-square rounded-2xl overflow-hidden border-4 border-primary/20 shadow-xl">
                   <img 
-                    src={profilePhoto} 
+                    width={760} height={507} loading="lazy" decoding="async" src={profilePhoto}
                     alt="Deepak Sharma - Data Analyst & AI Engineer" 
                     className="w-full h-full object-cover"
                   />
                 </div>
-                <motion.div
+                <div
                   className="absolute -bottom-4 -right-4 w-24 h-24 bg-primary rounded-xl flex items-center justify-center shadow-glow"
-                  animate={{ rotate: [0, 10, -10, 0] }}
-                  transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+                  data-sway=""
                 >
                   <Sparkles className="text-primary-foreground" size={40} />
-                </motion.div>
-              </motion.div>
-            </motion.div>
+                </div>
+              </div>
+            </div>
 
-            <motion.div
-              initial={{ opacity: 0, x: 50 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={viewport}
-              transition={{ duration: 0.7, delay: 0.3, ease: "easeOut" }}
+            <div
+              data-reveal=""
               className="space-y-6"
             >
               <p className="text-muted-foreground text-lg leading-relaxed">
@@ -82,7 +69,7 @@ const AboutSection = () => {
                     <GraduationCap className="text-primary" size={24} />
                   </div>
                   <div>
-                    <h4 className="font-semibold text-foreground">Education</h4>
+                    <h3 className="font-semibold text-foreground">Education</h3>
                     <p className="text-sm text-muted-foreground">
                       B.Tech in AI & Data Science
                     </p>
@@ -95,13 +82,13 @@ const AboutSection = () => {
                     <Target className="text-primary" size={24} />
                   </div>
                   <div>
-                    <h4 className="font-semibold text-foreground">CGPA</h4>
+                    <h3 className="font-semibold text-foreground">CGPA</h3>
                     <p className="text-sm text-muted-foreground">8.6 / 10</p>
                     <p className="text-xs text-muted-foreground">Current Score</p>
                   </div>
                 </div>
               </div>
-            </motion.div>
+            </div>
           </div>
         </div>
       </div>

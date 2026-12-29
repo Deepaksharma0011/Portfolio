@@ -1,4 +1,3 @@
-import { motion } from "framer-motion";
 import { Lightbulb, Target, TrendingUp, CheckCheck } from "lucide-react";
 
 const reasons = [
@@ -28,18 +27,14 @@ const reasons = [
   },
 ];
 
-const viewport = { once: false, margin: "-100px" };
 
 const WhyMeSection = () => {
   return (
     <section className="py-20 md:py-32 bg-secondary/30">
       <div className="container mx-auto px-4 md:px-6">
         <div className="max-w-6xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={viewport}
-            transition={{ duration: 0.6 }}
+          <div
+            data-reveal=""
             className="text-center mb-16"
           >
             <span className="text-primary text-sm font-semibold uppercase tracking-wider">
@@ -48,16 +43,13 @@ const WhyMeSection = () => {
             <h2 className="text-3xl md:text-4xl font-bold text-foreground mt-2">
               What Sets Me Apart
             </h2>
-          </motion.div>
+          </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {reasons.map((reason, index) => (
-              <motion.div
+              <div
                 key={reason.title}
-                initial={{ opacity: 0, x: index % 2 === 0 ? -40 : 40, y: 20 }}
-                whileInView={{ opacity: 1, x: 0, y: 0 }}
-                viewport={viewport}
-                transition={{ duration: 0.6, delay: index * 0.15, ease: "easeOut" }}
+                data-reveal=""
                 className="flex gap-5 p-6 bg-card rounded-2xl border border-border hover:shadow-lg transition-all duration-300"
               >
                 <div className="w-14 h-14 rounded-xl gradient-bg flex items-center justify-center flex-shrink-0">
@@ -69,7 +61,7 @@ const WhyMeSection = () => {
                   </h3>
                   <p className="text-muted-foreground">{reason.description}</p>
                 </div>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>
