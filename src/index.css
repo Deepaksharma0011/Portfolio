@@ -131,7 +131,8 @@ html .gradient-text{background-image:var(--gradient-primary)!important}
 html main>section:first-child{background:radial-gradient(ellipse at 50% 48%,hsl(var(--primary)/.08),transparent 65%),radial-gradient(hsl(var(--primary)/.14) 1px,transparent 1px) center/34px 34px}
 html #projects .project-cover{background-image:var(--gradient-primary)}
 html {scroll-padding-top:80px}
-.skill-bar{transform-origin:left;animation:grow .45s ease-out}
+.skill-bar{transform-origin:left}
+#dashboard.entered .skill-bar{animation:grow .45s ease-out}
 @keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @supports(animation-timeline:scroll()){
 .reading{position:fixed;top:0;left:0;height:3px;width:100%;z-index:80;background:var(--gradient-primary);transform-origin:left;animation:grow linear;animation-timeline:scroll()}
@@ -158,8 +159,8 @@ main>section:first-child h2{height:2.6em}
 @media(prefers-reduced-motion:reduce){main .animate-bounce{animation:none!important}}
 @media (prefers-reduced-motion:no-preference){
  [data-reveal].entered{animation:appear .55s ease-out}
- [data-sway]{animation:sway 4s ease-in-out infinite}
- [data-rise]{animation:rise 5s ease-in-out infinite}
+ #guide [data-sway],main .entered [data-sway]{animation:sway 4s ease-in-out infinite}
+ main .entered [data-rise]{animation:rise 5s ease-in-out infinite}
  [data-lift]{transition:transform .3s ease}
  [data-lift]:hover{transform:translateY(-5px) scale(1.02)}
  #projects [data-lift]:hover{transform:perspective(1000px) translateY(-8px) rotateX(2deg) rotateY(-2deg)}
@@ -170,8 +171,6 @@ main>section:first-child h2{height:2.6em}
  @keyframes rise{50%{translate:0 -12px}}
 }
 /* Animate visible decorations only. Keep paint-heavy effects finite. */
-main [data-sway],main [data-rise]{animation-play-state:paused}
-main .entered [data-sway],main .entered [data-rise]{animation-play-state:running}
 main .animate-bounce{animation-iteration-count:3}
 main .blur-3xl{filter:none;background:radial-gradient(closest-side,hsl(var(--primary)/.1),transparent)}
 main>section:first-child:not(.in-frame) :is(.animate-float,.animate-float-slow,.animate-pulse,.animate-bounce,.animate-pulse-glow,svg){animation-play-state:paused}
@@ -198,13 +197,19 @@ main>section:first-child>svg{transform-origin:left bottom;animation:plot 1.8s cu
 @keyframes plot{from{transform:scaleX(.02);opacity:0}to{transform:scaleX(1);opacity:.2}}
 main>section:first-child .animate-pulse-glow{animation:softGlow 3.2s ease-in-out infinite}
 @keyframes softGlow{50%{scale:1.012}}
-main>section:first-child h2{contain:layout paint}
+/* Bound typing and sticky-nav reflow to their own boxes. The role line
+   already has an explicit responsive height and a minimum height. */
+main>section:first-child h2{contain:strict}
+main>section:first-child{contain:layout paint}
+main>section:first-child>.container{min-width:0;flex-shrink:0}
+nav{contain:layout}
+footer{content-visibility:auto;contain-intrinsic-block-size:auto 56px}
 main>section:first-child:not(.in-frame) .animate-gradient::after{animation-play-state:paused}
 @media(prefers-reduced-motion:reduce){main h1 .animate-gradient::after{animation:none;opacity:0}}
 main>section:not(:first-child){content-visibility:auto;contain-intrinsic-block-size:auto 840px}
 #projects{contain-intrinsic-block-size:auto 3160px}
 @media(max-width:767px){#projects{contain-intrinsic-block-size:auto 5840px}}
-#dashboard:not(.entered) .skill-bar, #contact:not(.entered) .animate-pulse-glow{animation-play-state:paused}
+#contact:not(.entered) .animate-pulse-glow{animation-play-state:paused}
 
 html:root {
   color-scheme: light;

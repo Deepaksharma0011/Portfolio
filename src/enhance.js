@@ -13,8 +13,9 @@ menu.onclick = () => toggleMenu(false);
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && !menu.hidden) {toggleMenu(false);trigger.focus()}
 });
-let scrolled=false;
+let scrolled=false, pendingScroll=false;
 function sticky(){
+  pendingScroll=false;
   const next=scrollY>20;
   if(next!==scrolled){
     scrolled=next;
@@ -22,7 +23,11 @@ function sticky(){
   }
 }
 requestAnimationFrame(sticky);
-addEventListener('scroll',sticky,{passive:true});
+addEventListener('scroll',()=>{
+  if(pendingScroll) return;
+  pendingScroll=true;
+  requestAnimationFrame(sticky);
+},{passive:true});
 
 const hero=$('main>section');
 const heading=$('main h2 [aria-hidden]');

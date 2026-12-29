@@ -1,0 +1,42 @@
+name: Local portfolio Lighthouse
+on:
+  push:
+    branches: [performance-optimization]
+permissions:
+  contents: read
+jobs:
+  lighthouse:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --no-audit --no-fund
+      - run: npm test && npm run build
+      - name: Audit the local build
+        run: |
+          npm install --prefix "$RUNNER_TEMP/lh" lighthouse@12.8.2 --no-audit --no-fund
+          npm run preview -- --port 4191 --strictPort &
+          curl -fsS --retry 10 --retry-connrefused http://127.0.0.1:4191/ -o /dev/null
+          mkdir reports
+          cd reports
+          for n in 1 2 3 4 5; do
+            for device in mobile desktop; do
+              flags=()
+              if [[ "$device" = desktop ]]; then flags+=(--preset=desktop); fi
+              "$RUNNER_TEMP/lh/node_modules/.bin/lighthouse" http://127.0.0.1:4191/ "${flags[@]}" --quiet --chrome-flags="--headless --no-sandbox" --only-categories=performance,accessibility,best-practices,seo --output=json --output=html --output-path="./$device-$n"
+              jq -c '[.configSettings.formFactor,.categories.performance.score,.environment.benchmarkIndex,.audits["total-blocking-time"].numericValue,.runWarnings]' "$device-$n.report.json"
+            done
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lighthouse
+          path: reports/
+          retention-days: 7
+      - name: Require ten scores of at least 90
+        run: jq -se 'length == 10 and all(.[]; .categories.performance.score >= 0.90)' reports/*.report.json
