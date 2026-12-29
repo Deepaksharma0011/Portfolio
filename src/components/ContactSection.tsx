@@ -1,4 +1,3 @@
-import { motion } from "framer-motion";
 import { Mail, Phone, Linkedin, Github, Send, Loader2 } from "lucide-react";
 import { useState } from "react";
 import { z } from "zod";
@@ -8,7 +7,6 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 
-const viewport = { once: false, margin: "-100px" };
 
 const contactSchema = z.object({
   name: z.string().trim().min(2, "Name must be at least 2 characters").max(100, "Name too long"),
@@ -72,11 +70,8 @@ const ContactSection = () => {
     <section id="contact" className="py-20 md:py-32">
       <div className="container mx-auto px-4 md:px-6">
         <div className="max-w-4xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={viewport}
-            transition={{ duration: 0.6 }}
+          <div
+            data-reveal=""
             className="text-center mb-12"
           >
             <span className="text-primary text-sm font-semibold uppercase tracking-wider">
@@ -89,13 +84,10 @@ const ContactSection = () => {
               Let's turn your data into actionable insights. I'm available for
               internships, freelance projects, and full-time opportunities.
             </p>
-          </motion.div>
+          </div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 50, scale: 0.95 }}
-            whileInView={{ opacity: 1, y: 0, scale: 1 }}
-            viewport={viewport}
-            transition={{ duration: 0.7, delay: 0.2, ease: "easeOut" }}
+          <div
+            data-reveal=""
             className="bg-card rounded-3xl border border-border p-8 md:p-12"
           >
             <div className="grid md:grid-cols-2 gap-4 mb-8">
@@ -199,20 +191,20 @@ const ContactSection = () => {
                   )}
                 </Button>
                 <Button type="button" variant="outline" size="lg" asChild>
-                  <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">
+                  <a href="https://www.linkedin.com/in/deepak-sharma-1875462ba/" target="_blank" rel="noopener noreferrer">
                     <Linkedin size={18} className="mr-2" />
                     LinkedIn
                   </a>
                 </Button>
                 <Button type="button" variant="outline" size="lg" asChild>
-                  <a href="https://github.com" target="_blank" rel="noopener noreferrer">
+                  <a href="https://github.com/Deepaksharma0011" target="_blank" rel="noopener noreferrer">
                     <Github size={18} className="mr-2" />
                     GitHub
                   </a>
                 </Button>
               </div>
             </form>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

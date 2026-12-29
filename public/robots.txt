@@ -12,3 +12,4 @@ Allow: /
 
 User-agent: *
 Allow: /
+Sitemap: https://insight-weaver-ds.vercel.app/sitemap.xml

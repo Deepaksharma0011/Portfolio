@@ -2,7 +2,6 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
 
 @layer base {
   :root {
@@ -47,40 +46,7 @@
     --shadow-glow: 0 0 40px -10px hsl(239 84% 60% / 0.5);
   }
 
-  .dark {
-    --background: 222 47% 6%;
-    --foreground: 220 20% 98%;
 
-    --card: 222 47% 8%;
-    --card-foreground: 220 20% 98%;
-
-    --popover: 222 47% 8%;
-    --popover-foreground: 220 20% 98%;
-
-    --primary: 239 84% 67%;
-    --primary-foreground: 0 0% 100%;
-
-    --secondary: 222 47% 12%;
-    --secondary-foreground: 220 20% 98%;
-
-    --muted: 222 47% 12%;
-    --muted-foreground: 220 9% 65%;
-
-    --accent: 239 84% 67%;
-    --accent-foreground: 0 0% 100%;
-
-    --destructive: 0 62% 30%;
-    --destructive-foreground: 0 0% 100%;
-
-    --border: 222 47% 15%;
-    --input: 222 47% 15%;
-    --ring: 239 84% 67%;
-
-    --gradient-primary: linear-gradient(135deg, hsl(239 84% 67%) 0%, hsl(260 84% 65%) 100%);
-    --gradient-hero: linear-gradient(180deg, hsl(222 47% 6%) 0%, hsl(222 47% 8%) 100%);
-    --gradient-card: linear-gradient(145deg, hsl(222 47% 10%) 0%, hsl(222 47% 8%) 100%);
-    --shadow-glow: 0 0 40px -10px hsl(239 84% 67% / 0.5);
-  }
 }
 
 @layer base {
@@ -94,7 +60,7 @@
 
   body {
     @apply bg-background text-foreground font-sans antialiased;
-    font-family: 'Inter', sans-serif;
+    font-family: system-ui, sans-serif;
   }
 }
 
@@ -169,13 +135,113 @@
     transform: translateX(100%);
   }
 
-  /* Custom cursor animation: hide default cursor on mouse devices */
-  @media (pointer: fine) and (prefers-reduced-motion: no-preference) {
-    body {
-      cursor: none;
-    }
-    a, button, [role="button"], input, textarea, select, label, summary {
-      cursor: none;
-    }
+  @media (hover: hover) and (pointer: fine) {
+    body { cursor: url("/pointer.svg") 2 2, auto; }
+    a[href], button:enabled, summary { cursor: pointer; }
+    input, textarea { cursor: text; }
   }
 }
+
+/* Keep off-screen entrance animations inside the page. */
+main { overflow-x: clip; }
+
+html:root{--accent:var(--primary);--ring:var(--primary);--gradient-primary:linear-gradient(110deg,hsl(var(--primary)),hsl(var(--end)));--shadow-glow:0 8px 32px hsl(var(--primary)/.22)}
+html .gradient-text{background-image:var(--gradient-primary)!important}
+html main>section:first-child{background:radial-gradient(ellipse at 50% 48%,hsl(var(--primary)/.08),transparent 65%),radial-gradient(hsl(var(--primary)/.14) 1px,transparent 1px) center/34px 34px}
+html #projects .project-cover{background-image:var(--gradient-primary)}
+html {scroll-padding-top:80px}
+.skill-bar{transform-origin:left;animation:grow .45s ease-out}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@supports(animation-timeline:scroll()){
+.reading{position:fixed;top:0;left:0;height:3px;width:100%;z-index:80;background:var(--gradient-primary);transform-origin:left;animation:grow linear;animation-timeline:scroll()}
+}
+@media(prefers-reduced-motion:reduce){
+html,*{scroll-behavior:auto!important;animation:none!important;transition:none!important}
+.reading{display:none}
+main [style*="opacity"]{opacity:1!important;transform:none!important}
+}
+main>section:first-child h2{height:2.6em}
+@media(min-width:640px){main>section:first-child h2{height:1.5em}}
+@media(max-width:639px){
+ main>section:first-child h2{font-size:clamp(18px,5.6vw,23px)}
+ main>section:first-child h1{font-size:clamp(30px,9vw,36px)}
+ main>section:first-child .blur-3xl{filter:none;background:radial-gradient(closest-side,hsl(var(--primary)/.09),transparent)}
+ main>section:first-child .text-lg{font-size:1rem}
+ #contact a[href^="mailto:"]{overflow-wrap:anywhere;padding:12px;gap:8px}
+ #contact input,#contact textarea{font-size:16px}
+ #dashboard button{min-height:44px}
+ #projects .p-5{padding:1rem}
+ #projects a{white-space:normal;height:auto;min-height:44px;text-align:center}
+ body{padding-bottom:76px;background:hsl(var(--background))}
+}
+@media(prefers-reduced-motion:reduce){main .animate-bounce{animation:none!important}}
+@media (prefers-reduced-motion:no-preference){
+ [data-reveal].entered{animation:appear .55s ease-out}
+ [data-sway]{animation:sway 4s ease-in-out infinite}
+ [data-rise]{animation:rise 5s ease-in-out infinite}
+ [data-lift]{transition:transform .3s ease}
+ [data-lift]:hover{transform:translateY(-5px) scale(1.02)}
+ #projects [data-lift]:hover{transform:perspective(1000px) translateY(-8px) rotateX(2deg) rotateY(-2deg)}
+ [data-lift]:active{transform:scale(.98)}
+ .fixed.bottom-24{animation:appear .25s ease-out}
+ @keyframes appear{from{opacity:.15;translate:0 22px;scale:.98}to{opacity:1;translate:0;scale:1}}
+ @keyframes sway{0%,100%{rotate:0deg}35%{rotate:9deg}70%{rotate:-9deg}}
+ @keyframes rise{50%{translate:0 -12px}}
+}
+/* Animate visible decorations only. Keep paint-heavy effects finite. */
+main [data-sway],main [data-rise]{animation-play-state:paused}
+main .entered [data-sway],main .entered [data-rise]{animation-play-state:running}
+main .animate-bounce{animation-iteration-count:3}
+main .blur-3xl{filter:none;background:radial-gradient(closest-side,hsl(var(--primary)/.1),transparent)}
+main>section:first-child:not(.in-frame) *{animation-play-state:paused}
+@media(max-width:767px){
+ main .animate-float,main .animate-float-slow{animation-iteration-count:1}
+}
+html:root{--gradient-primary:linear-gradient(104deg,hsl(var(--primary)),hsl(var(--end)))}
+nav.scrolled,nav:has([aria-expanded=true]){background:hsl(var(--background)/.98);padding-block:10px}
+nav [aria-expanded=true] svg{transform:rotate(90deg)}
+main>section:first-child h1{letter-spacing:-.045em}
+main>section:first-child .blur-3xl:nth-child(2){background:radial-gradient(closest-side,hsl(var(--end)/.13),transparent)}
+main>section:first-child .trace{color:hsl(var(--end))}
+main>section:first-child .inline-block.rounded-full{color:hsl(var(--end));background:hsl(var(--end)/.09)}
+main>section:first-child .inline-block.rounded-full:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor;margin:0 9px 2px 0}
+@media(max-width:767px){
+ main>section:first-child .animate-pulse-glow{animation:softGlow 3.2s ease-in-out infinite}
+ main>section:first-child .animate-float,main>section:first-child .animate-float-slow{animation-iteration-count:infinite}
+ @keyframes softGlow{50%{scale:1.012}}
+}
+#mobile-nav{max-height:calc(100svh - 72px);overflow:auto}
+#mobile-nav[hidden]{display:none}
+#projects .group:nth-child(even) .project-cover{background-image:linear-gradient(120deg,hsl(var(--end)),hsl(var(--primary)))}
+#guide{color:hsl(var(--foreground))}
+/* Crossfade two painted text layers instead of repainting a moving gradient. */
+main h1 .animate-gradient{position:relative;display:inline-block;animation:none;background-size:100% 100%}
+main h1 .animate-gradient::after{content:attr(data-name);position:absolute;inset:0;background:linear-gradient(104deg,hsl(var(--end)),hsl(var(--primary)));background-clip:text;color:transparent;animation:tint 4s ease-in-out infinite alternate}
+@keyframes tint{from{opacity:0}to{opacity:1}}
+main>section:first-child>svg{transform-origin:left bottom;animation:plot 1.8s cubic-bezier(.2,.7,.2,1) both}
+@keyframes plot{from{transform:scaleX(.02);opacity:0}to{transform:scaleX(1);opacity:.2}}
+main>section:first-child .animate-pulse-glow{animation:softGlow 3.2s ease-in-out infinite}
+@keyframes softGlow{50%{scale:1.012}}
+main>section:first-child h2{contain:layout paint}
+main>section:first-child:not(.in-frame) .animate-gradient::after{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){main h1 .animate-gradient::after{animation:none;opacity:0}}
+main>section:not(:first-child){content-visibility:auto;contain-intrinsic-block-size:auto 840px}
+#projects{contain-intrinsic-block-size:auto 3160px}
+@media(max-width:767px){#projects{contain-intrinsic-block-size:auto 5840px}}
+#dashboard:not(.entered) .skill-bar, #contact:not(.entered) .animate-pulse-glow{animation-play-state:paused}
+
+html:root {
+  color-scheme: light;
+  --background: 0 0% 100%;
+  --foreground: 195 25% 13%;
+  --card-foreground: var(--foreground);
+  --primary: 176 95% 23%;
+  --end: 203 91% 34%;
+  --muted-foreground: 195 13% 35%;
+  --secondary: 195 22% 95%;
+  --muted: var(--secondary);
+  --secondary-foreground: var(--foreground);
+  --border: 195 15% 87%;
+  --input: var(--border);
+}
+#skills .bg-gradient-to-br{background-image:var(--gradient-primary)}

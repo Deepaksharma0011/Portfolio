@@ -1,11 +1,10 @@
 import { useState, useEffect } from "react";
-import { Menu, X, Sun, Moon, Download } from "lucide-react";
+import { Menu, X, Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { useTheme } from "@/components/ThemeProvider";
 
 const navLinks = [
   { label: "About", href: "#about" },
-  { label: "Skills", href: "#skills" },
+  { label: "Dashboard", href: "#dashboard" },
   { label: "Projects", href: "#projects" },
   { label: "Certifications", href: "#certifications" },
   { label: "Contact", href: "#contact" },
@@ -14,9 +13,9 @@ const navLinks = [
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const { theme, toggle } = useTheme();
 
   useEffect(() => {
+    if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView({behavior:"instant"});
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 20);
     };
@@ -38,7 +37,7 @@ const Navbar = () => {
         </a>
 
         {/* Desktop Navigation */}
-        <div className="hidden md:flex items-center gap-8">
+        <div className="hidden lg:flex items-center gap-6">
           {navLinks.map((link) => (
             <a
               key={link.label}
@@ -48,13 +47,6 @@ const Navbar = () => {
               {link.label}
             </a>
           ))}
-          <button
-            onClick={toggle}
-            aria-label="Toggle theme"
-            className="w-9 h-9 rounded-lg flex items-center justify-center text-muted-foreground hover:text-primary hover:bg-primary/10 transition-colors"
-          >
-            {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
-          </button>
           <Button size="sm" variant="outline" asChild>
             <a href="/Deepak_Sharma_Resume.pdf" download="Deepak_Sharma_Resume.pdf">
               <Download size={14} className="mr-1" /> Resume
@@ -66,18 +58,12 @@ const Navbar = () => {
         </div>
 
         {/* Mobile actions */}
-        <div className="flex md:hidden items-center gap-2">
+        <div className="flex lg:hidden items-center gap-2">
           <button
-            onClick={toggle}
-            aria-label="Toggle theme"
-            className="w-9 h-9 rounded-lg flex items-center justify-center text-foreground hover:text-primary"
-          >
-            {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
-          </button>
-          <button
-            className="text-foreground"
+            className="text-foreground p-3"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             aria-label="Toggle menu"
+            aria-expanded={isMobileMenuOpen}
           >
             {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
@@ -85,8 +71,8 @@ const Navbar = () => {
       </div>
 
       {/* Mobile Navigation */}
-      {isMobileMenuOpen && (
-        <div className="md:hidden bg-card/95 backdrop-blur-md border-t border-border">
+      {(
+        <div hidden={!isMobileMenuOpen} id="mobile-nav" className="lg:hidden bg-card/95 backdrop-blur-md border-t border-border">
           <div className="container mx-auto px-4 py-4 flex flex-col gap-4">
             {navLinks.map((link) => (
               <a

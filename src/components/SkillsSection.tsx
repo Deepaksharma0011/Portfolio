@@ -1,4 +1,3 @@
-import { motion } from "framer-motion";
 import { 
   BarChart3, 
   Brain, 
@@ -47,18 +46,14 @@ const skillCategories = [
   },
 ];
 
-const viewport = { once: false, margin: "-100px" };
 
 const SkillsSection = () => {
   return (
     <section id="skills" className="py-20 md:py-32">
       <div className="container mx-auto px-4 md:px-6">
         <div className="max-w-6xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={viewport}
-            transition={{ duration: 0.6 }}
+          <div
+            data-reveal=""
             className="text-center mb-16"
           >
             <span className="text-primary text-sm font-semibold uppercase tracking-wider">
@@ -70,17 +65,14 @@ const SkillsSection = () => {
             <p className="text-muted-foreground mt-4 max-w-2xl mx-auto">
               A comprehensive toolkit for turning complex data into actionable business insights
             </p>
-          </motion.div>
+          </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {skillCategories.map((category, index) => (
-              <motion.div
+              <div
                 key={category.title}
-                initial={{ opacity: 0, y: 40, scale: 0.9 }}
-                whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                viewport={viewport}
-                transition={{ duration: 0.6, delay: index * 0.12, ease: "easeOut" }}
-                whileHover={{ y: -8, scale: 1.03 }}
+                data-reveal=""
+                data-lift=""
                 className="group p-6 bg-card rounded-2xl border border-border hover:border-primary/50 card-lift shimmer-border"
               >
                 <div
@@ -101,7 +93,7 @@ const SkillsSection = () => {
                     </span>
                   ))}
                 </div>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>

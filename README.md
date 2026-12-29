@@ -1,68 +1,35 @@
-# Welcome to your Lovable project
+# Deepak Sharma | Data Analyst & AI Engineer
 
-## Project info
+[Portfolio](https://insight-weaver-ds.vercel.app/) · [LinkedIn](https://www.linkedin.com/in/deepak-sharma-1875462ba/) · [GitHub](https://github.com/Deepaksharma0011)
 
-**URL**: https://insight-weaver-ds.vercel.app
+![Deepak Sharma](public/social.jpg)
 
-## How can I edit this code?
+## Selected work
 
-There are several ways of editing your application.
-.
+- [Job Market Analyzer](https://github.com/Deepaksharma0011/Job-Market-Analyzer) explores demand for data skills across 60,000+ US job postings. [Filtered Power BI view](public/job-market.png)
+- [RecruitLens AI](https://github.com/Deepaksharma0011/RECRUITLENS-AI) compares resume and job description embeddings and suggests interview questions for human review.
 
-**Use your preferred IDE**
+The portfolio also covers computer vision, airline delays, public health, forecasting and sentiment analysis.
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+## Local development
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
+Use Node.js 22 and npm. The site uses React, TypeScript, Vite, Tailwind CSS and CSS animations.
 
 ```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
+npm ci
+npm run dev -- --host 127.0.0.1
 ```
 
-**Edit a file directly in GitHub**
+Run `npm test` for unit tests and `npm run build` to generate the static site in `dist/`. Preview with `npm run preview -- --host 127.0.0.1`.
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+Edit project cards in `src/components/ProjectsSection.tsx` and social metadata in `index.html`. The contact form uses FormSubmit and sends real email when submitted, including from a local preview.
 
-**Use GitHub Codespaces**
+## Ocean edition
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+The dashboard uses the top 20 skill counts in the Job Market Analyzer notebook. Salary figures are excluded because the notebook and project summary disagree. Static case studies are in public/job-market and public/recruitlens. DeepBot answers common questions locally with keyword rules. The contact form still uses FormSubmit.
 
-## What technologies are used for this project?
+Run `npm run build` to pre-render the homepage, then `npm run preview` for a compressed localhost preview. The animation effects use CSS and IntersectionObserver. Reduced motion follows the operating system preference.
 
-This project is built with:
+## Violet production preview
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+Run `npm run build`, then `npm run preview` and open the localhost URL printed by Vite. The production build pre-renders HTML and embeds the critical styles and small interaction module from src/enhance.js. The React chat bundle loads on demand. Use this build for performance testing. The React development server uses the component handlers directly.

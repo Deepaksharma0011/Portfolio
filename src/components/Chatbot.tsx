@@ -1,8 +1,7 @@
 import { useState, useRef, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
 import { MessageCircle, X, Send, Bot, User, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { toast } from "sonner";
+
 
 type Msg = { role: "user" | "assistant"; content: string };
 
@@ -13,15 +12,15 @@ const STARTERS = [
   "What are his top data skills?",
 ];
 
-const Chatbot = () => {
-  const [open, setOpen] = useState(false);
+const Chatbot = ({ initiallyOpen = false }) => {
+  const [open, setOpen] = useState(initiallyOpen);
   const [input, setInput] = useState("");
-  const [loading, setLoading] = useState(false);
+  const loading = false;
   const [messages, setMessages] = useState<Msg[]>([
     {
       role: "assistant",
       content:
-        "Hi! I'm DeepBot 🤖 — ask me anything about Deepak's projects, skills, or availability.",
+        "Hi! I'm DeepBot 🤖 — ask me about Deepak's projects, skills, or availability.",
     },
   ]);
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -37,128 +36,51 @@ const Chatbot = () => {
     const next = [...messages, userMsg];
     setMessages(next);
     setInput("");
-    setLoading(true);
-
-    let assistantSoFar = "";
-    const upsert = (chunk: string) => {
-      assistantSoFar += chunk;
-      setMessages((prev) => {
-        const last = prev[prev.length - 1];
-        if (last?.role === "assistant" && last.content !== STARTERS[0] && prev.length > next.length) {
-          return prev.map((m, i) =>
-            i === prev.length - 1 ? { ...m, content: assistantSoFar } : m,
-          );
-        }
-        return [...prev, { role: "assistant", content: assistantSoFar }];
-      });
-    };
-
-    try {
-      const url = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/chat`;
-      const resp = await fetch(url, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}`,
-        },
-        body: JSON.stringify({
-          messages: next.map(({ role, content }) => ({ role, content })),
-        }),
-      });
-
-      if (resp.status === 429) {
-        toast.error("Too many requests. Please wait a moment.");
-        setLoading(false);
-        return;
-      }
-      if (resp.status === 402) {
-        toast.error("AI credits exhausted. Please add credits.");
-        setLoading(false);
-        return;
-      }
-      if (!resp.ok || !resp.body) throw new Error("Stream failed");
-
-      const reader = resp.body.getReader();
-      const decoder = new TextDecoder();
-      let buffer = "";
-      let done = false;
-
-      while (!done) {
-        const { done: d, value } = await reader.read();
-        if (d) break;
-        buffer += decoder.decode(value, { stream: true });
-
-        let idx: number;
-        while ((idx = buffer.indexOf("\n")) !== -1) {
-          let line = buffer.slice(0, idx);
-          buffer = buffer.slice(idx + 1);
-          if (line.endsWith("\r")) line = line.slice(0, -1);
-          if (!line.startsWith("data: ")) continue;
-          const json = line.slice(6).trim();
-          if (json === "[DONE]") {
-            done = true;
-            break;
-          }
-          try {
-            const parsed = JSON.parse(json);
-            const c = parsed.choices?.[0]?.delta?.content;
-            if (c) upsert(c);
-          } catch {
-            buffer = line + "\n" + buffer;
-            break;
-          }
-        }
-      }
-    } catch (e) {
-      console.error(e);
-      toast.error("Chat failed. Please try again.");
-    } finally {
-      setLoading(false);
-    }
+    const answers: [RegExp,string][] = [
+      [/recruit|resume screen/i,"RecruitLens AI uses sentence embeddings and cosine similarity to compare a resume with a job description. See the case study under Projects."],
+      [/job market|dashboard/i,"Job Market Analyzer covers 60,000+ postings. SQL leads with 31,003 mentions. Use Dashboard to compare the top 20 skills."],
+      [/vision|gesture|face/i,"Deepak built a hand gesture controller with OpenCV and MediaPipe and a facial expression classifier with TensorFlow."],
+      [/experience|intern|hire|why/i,"At Upflairs (July–August 2025), Deepak standardized 100,000+ records and built Power BI and Tableau dashboards."],
+      [/skill|tool|stack/i,"Deepak works with Python, SQL, Excel, Power BI and Tableau, plus TensorFlow and OpenCV."],
+      [/contact|freelance|available|email/i,"Deepak is open to opportunities. Email ds6739820@gmail.com to discuss scope and availability."],
+      [/project|built|work/i,"The eight projects cover job market analysis, RecruitLens AI, gesture control, facial expressions, flight delays, COVID-19, stock forecasting and sentiment analysis."],
+      [/education|degree|cgpa/i,"Deepak studies AI and Data Science and lists an 8.6/10 CGPA."],
+    ];
+    const answer = answers.find(([pattern])=>pattern.test(trimmed))?.[1];
+    setMessages([...next,{role:"assistant",content:answer ?? "Try asking about skills, internship, projects or contact details."}]);
   };
 
   return (
     <>
       {/* Floating toggle button */}
-      <motion.button
+      <button
         onClick={() => setOpen((o) => !o)}
-        initial={{ scale: 0, opacity: 0 }}
-        animate={{ scale: 1, opacity: 1 }}
-        transition={{ delay: 1, type: "spring" }}
-        whileHover={{ scale: 1.08 }}
-        whileTap={{ scale: 0.95 }}
+        data-lift=""
         aria-label={open ? "Close chat" : "Open chat with DeepBot"}
         className="fixed bottom-5 right-5 z-50 w-14 h-14 rounded-full gradient-bg shadow-glow flex items-center justify-center text-primary-foreground"
       >
-        <AnimatePresence mode="wait">
           {open ? (
-            <motion.span key="x" initial={{ rotate: -90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: 90, opacity: 0 }}>
+            <span key="x" data-sway="">
               <X size={24} />
-            </motion.span>
+            </span>
           ) : (
-            <motion.span key="m" initial={{ rotate: 90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: -90, opacity: 0 }}>
+            <span key="m" data-sway="">
               <MessageCircle size={24} />
-            </motion.span>
+            </span>
           )}
-        </AnimatePresence>
-      </motion.button>
+      </button>
 
-      <AnimatePresence>
         {open && (
-          <motion.div
-            initial={{ opacity: 0, y: 20, scale: 0.95 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 20, scale: 0.95 }}
-            transition={{ duration: 0.25 }}
+          <div
             className="fixed bottom-24 right-4 left-4 sm:left-auto sm:right-5 sm:w-[380px] z-50 max-h-[75vh] flex flex-col bg-card border border-border rounded-2xl shadow-2xl overflow-hidden"
           >
             <div className="px-4 py-3 gradient-bg flex items-center gap-3">
               <div className="w-9 h-9 rounded-full bg-white/20 flex items-center justify-center">
-                <Bot size={18} className="text-white" />
+                <Bot size={18} className="text-primary-foreground" />
               </div>
               <div className="flex-1">
-                <p className="font-semibold text-white text-sm">DeepBot</p>
-                <p className="text-xs text-white/80">AI assistant • Ask about Deepak</p>
+                <p className="font-semibold text-primary-foreground text-sm">DeepBot</p>
+                <p className="text-xs text-primary-foreground">Local portfolio guide</p>
               </div>
             </div>
 
@@ -230,9 +152,8 @@ const Chatbot = () => {
                 <Send size={16} />
               </Button>
             </form>
-          </motion.div>
+          </div>
         )}
-      </AnimatePresence>
     </>
   );
 };
