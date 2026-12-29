@@ -1,13 +1,13 @@
 import chart from "@/assets/chart.webp";
 import chartLarge from "@/assets/chartlarge.webp";
-import { Github, FileSearch, BarChart3, Hand, Smile, Plane, Activity, TrendingUp, MessageSquare } from "lucide-react";
+import { Github, ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const projects = [
   {
     title: "Job Market Analyzer",
-    icon: BarChart3,
-    description: "Which skills do US employers look for in data analysts? I cleaned and analyzed 60,000+ Google Jobs postings and built a Power BI dashboard to compare roles, salaries and remote work.",
+    cover: "market",
+    description: "Compared salaries, skills and remote work across 60,000+ Google Jobs postings.",
     impact: "SQL, Python, Excel, Tableau and Power BI ranked among the most requested skills.",
     tools: ["Python", "Pandas", "Power BI", "Matplotlib"],
     repo: "https://github.com/Deepaksharma0011/Job-Market-Analyzer",
@@ -15,62 +15,56 @@ const projects = [
   },
   {
     title: "RecruitLens AI",
-    icon: FileSearch,
-    description: "To compare resumes with a job description, I built a screening assistant that removes selected personal details, encodes the text and calculates cosine similarity.",
+    cover: "match",
+    description: "Matched résumés to job descriptions using sentence embeddings and cosine similarity.",
     impact: "Supports PDF, DOCX and TXT resumes and generates match explanations and interview questions for human review.",
     tools: ["Python", "NLP", "Sentence Transformers", "scikit-learn"],
     repo: "https://github.com/Deepaksharma0011/RECRUITLENS-AI",
   },
   {
     title: "Hand Gesture Controller",
-    icon: Hand,
-    description:
-      "Developed a real-time hand gesture recognition system using OpenCV and MediaPipe to control system actions through intuitive hand movements, enabling touch-free human-computer interaction.",
+    cover: "gesture",
+    description: "Mapped live hand movements to touch-free computer controls.",
     impact: "Enables touch-free, accessible device control",
     tools: ["Python", "OpenCV", "MediaPipe", "Computer Vision"],
     repo: "https://github.com/Deepaksharma0011/hand-gesture-controller",
   },
   {
     title: "Face Emotion Detection",
-    icon: Smile,
-    description:
-      "Built a deep learning model using CNNs and TensorFlow to detect human emotions from facial expressions in real time, supporting use cases in customer experience and mental wellness analytics.",
+    cover: "face",
+    description: "Trained a CNN to classify facial expressions in live video.",
     impact: "Classifies facial expressions from live video frames.",
     tools: ["Python", "TensorFlow", "Keras", "CNN", "OpenCV"],
     repo: "https://github.com/Deepaksharma0011/Face-Emotion-Detection",
   },
   {
     title: "Airline Delay Analysis",
-    icon: Plane,
-    description:
-      "Performed end-to-end data analysis on large-scale airline datasets to uncover delay patterns, root causes, and operational inefficiencies, delivering actionable insights through interactive visualizations.",
+    cover: "air",
+    description: "Explored flight data to find where delays cluster and what causes them.",
     impact: "Compares delay patterns to identify where delays concentrate.",
     tools: ["Python", "Pandas", "Matplotlib", "Seaborn", "EDA"],
     repo: "https://github.com/Deepaksharma0011/Airline-Delay-Analysis",
   },
   {
     title: "Covid-19 Analysis",
-    icon: Activity,
-    description:
-      "Analyzed global COVID-19 datasets to track infection trends, recovery rates, and regional impact, transforming raw pandemic data into clear, actionable visual insights.",
+    cover: "health",
+    description: "Tracked infections and recoveries across regions using global COVID-19 data.",
     impact: "Turns pandemic data into clear public-health insights",
     tools: ["Python", "Pandas", "NumPy", "Matplotlib", "Seaborn", "EDA"],
     repo: "https://github.com/Deepaksharma0011/COVID-19-Analysis",
   },
   {
     title: "TCS Stock Price Prediction using LSTM",
-    icon: TrendingUp,
-    description:
-      "Built a deep learning LSTM model to predict TCS stock prices using 5 years of historical data. Forecasted next 30 days of stock prices with RMSE, MAE, R\u00b2 evaluation.",
+    cover: "stocks",
+    description: "Used five years of TCS prices to forecast the next 30 days with an LSTM.",
     impact: "Evaluates forecasts with RMSE, MAE and R².",
     tools: ["Python", "TensorFlow", "Keras", "LSTM", "yfinance", "Pandas", "Matplotlib"],
     repo: "https://github.com/Deepaksharma0011/CODING-SAMURAI-INTERNSHIP-TASK",
   },
   {
     title: "Twitter Sentiment Analysis using NLP",
-    icon: MessageSquare,
-    description:
-      "Performed sentiment analysis on 74,000+ real tweets. Classified tweets as Positive, Negative, or Neutral using TF-IDF vectorization and Logistic Regression.",
+    cover: "sentiment",
+    description: "Classified 74,000+ tweets as positive, neutral or negative using logistic regression.",
     impact: "Compares positive, neutral and negative sentiment across tweets.",
     tools: ["Python", "NLTK", "TextBlob", "TF-IDF", "Scikit-learn", "WordCloud", "Seaborn"],
     repo: "https://github.com/Deepaksharma0011/CODING-SAMURAI-INTERNSHIP-TASK",
@@ -80,12 +74,12 @@ const projects = [
 
 const ProjectsSection = () => {
   return (
-    <section id="projects" className="py-20 md:py-32 bg-secondary/30">
+    <section id="projects" className="py-12 md:py-20 bg-secondary/30">
       <div className="container mx-auto px-4 md:px-6">
         <div className="max-w-5xl mx-auto">
           <div
             data-reveal=""
-            className="text-center mb-10"
+            className="text-center mb-6"
           >
             <span className="text-primary text-sm font-semibold uppercase tracking-wider">
               My Work
@@ -98,7 +92,7 @@ const ProjectsSection = () => {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {projects.map((project, index) => (
               <div
                 key={project.title}
@@ -108,34 +102,32 @@ const ProjectsSection = () => {
                 className="group flex flex-col relative bg-card rounded-2xl border border-border overflow-hidden card-lift shimmer-border focus-within:ring-2 focus-within:ring-primary focus-within:ring-offset-2 focus-within:ring-offset-background"
               >
                 <div
-                  className={`project-cover h-32 md:h-36 flex items-center justify-center relative overflow-hidden`}
+                  className={`project-cover h-24 md:h-32 flex items-center justify-center relative overflow-hidden`}
                 >
                   {project.dashboard ? (
                     <a href="/job-market.png" target="_blank" rel="noopener noreferrer" className="absolute inset-0 bg-white">
-                      <img width="860" height="484" decoding="async" loading="lazy" className="w-full h-full object-contain" src={chartLarge} fetchPriority="low" srcSet={`${chart} 516w, ${chartLarge} 860w`} sizes="(max-width: 767px) 228px, 256px" alt="Enlarge filtered Power BI dashboard showing 192 jobs" />
+                      <img width="860" height="484" decoding="async" loading="lazy" className="w-full h-full object-contain" src={chartLarge} fetchPriority="low" srcSet={`${chart} 516w, ${chartLarge} 860w`} sizes="(max-width: 767px) 171px, 228px" alt="Enlarge filtered Power BI dashboard showing 192 jobs" />
                     </a>
-                  ) : <project.icon
-                    className="text-white/90 group-hover:scale-125 group-hover:rotate-12 transition-all duration-500"
-                    size={48} />}
+                  ) : <img src={`/projects/${project.cover}.svg`} width="600" height="180"
+                    loading="lazy" decoding="async" alt=""
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                  }
                   <div className="pointer-events-none absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300" />
                 </div>
 
-                <div className="p-5 flex flex-col flex-1">
-                  {project.dashboard && <p className="text-xs text-muted-foreground mb-2">Filtered view · 192 jobs · Select image to enlarge</p>}
-                  <h3 className="text-xl font-semibold text-foreground mb-2 group-hover:text-primary transition-colors">
+                <div className="p-4 flex flex-col flex-1">
+                  {project.dashboard && <p className="text-xs text-muted-foreground mb-2">192 jobs in filtered view · Tap to enlarge</p>}
+                  <h3 className="text-lg font-semibold text-foreground mb-2 group-hover:text-primary transition-colors">
                     {project.title}
                   </h3>
-                  <p className="text-muted-foreground text-sm mb-3 leading-snug">
+                  <p className="text-muted-foreground text-sm leading-snug">
                     {project.description}
                   </p>
 
-                  <div className="bg-primary/5 rounded-lg p-2.5 mb-3">
-                    <p className="text-sm text-primary font-medium">
-                      💡 {project.impact}
-                    </p>
-                  </div>
-
-                  <div className="flex flex-wrap gap-1.5 mb-3">
+                  <details className="project-details">
+                    <summary>Project details</summary>
+                    <p className="text-sm text-muted-foreground mb-2">{project.impact}</p>
+                    <div className="flex flex-wrap gap-1.5 mb-3">
                     {project.tools.map((tool) => (
                       <span
                         key={tool}
@@ -146,28 +138,16 @@ const ProjectsSection = () => {
                     ))}
                   </div>
 
-                  {index < 2 && <a className="block text-primary font-semibold mb-3 underline underline-offset-4" href={index === 0 ? "/job-market/" : "/recruitlens/"}>Read case study ↗</a>}
-                  {project.dashboard && (
-                    <Button asChild className="w-full mb-2">
-                      <a href={project.dashboard} target="_blank" rel="noopener noreferrer">View dashboard on Google Drive ↗</a>
+                  </details>
+                  <div className="project-actions">
+                    {index < 2 && <a href={index === 0 ? "/job-market/" : "/recruitlens/"}>Case study<ArrowUpRight size={14} aria-hidden="true" /></a>}
+                    {project.dashboard && <a href={project.dashboard} target="_blank" rel="noopener noreferrer">Dashboard<ArrowUpRight size={14} aria-hidden="true" /></a>}
+                    <Button variant="outline" size="sm" asChild>
+                      <a href={project.repo} target="_blank" rel="noopener noreferrer" aria-label={`View on GitHub – ${project.title}`}>
+                        <Github size={16} /> GitHub
+                      </a>
                     </Button>
-                  )}
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    className="mt-auto w-full relative z-10 group-hover:bg-primary group-hover:text-primary-foreground group-hover:border-primary transition-colors"
-                    asChild
-                  >
-                    <a
-                      href={project.repo}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`View on GitHub – ${project.title}`}
-                    >
-                      <Github size={16} className="mr-2" />
-                      View on GitHub
-                    </a>
-                  </Button>
+                  </div>
                 </div>
               </div>
             ))}

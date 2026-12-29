@@ -1,6 +1,6 @@
 import { 
   BarChart3, 
-  Brain, 
+  Brain, ScanFace, Languages,
   Cloud, 
   MessageSquare, 
   Database, 
@@ -21,7 +21,17 @@ const skillCategories = [
   {
     title: "Machine Learning",
     icon: Brain,
-    skills: ["Scikit-learn", "TensorFlow"],
+    skills: ["Scikit-learn", "TensorFlow", "Keras", "LSTM"],
+  },
+  {
+    title: "NLP",
+    icon: Languages,
+    skills: ["Sentence Transformers", "TF-IDF", "NLTK"],
+  },
+  {
+    title: "Computer Vision",
+    icon: ScanFace,
+    skills: ["OpenCV", "MediaPipe", "CNNs"],
   },
   {
     title: "Cloud Platforms",
@@ -43,12 +53,12 @@ const skillCategories = [
 
 const SkillsSection = () => {
   return (
-    <section id="skills" className="py-20 md:py-32">
+    <section id="skills" className="py-12 md:py-20">
       <div className="container mx-auto px-4 md:px-6">
         <div className="max-w-6xl mx-auto">
           <div
             data-reveal=""
-            className="text-center mb-16"
+            className="text-center mb-6"
           >
             <span className="text-primary text-sm font-semibold uppercase tracking-wider">
               My Expertise
@@ -57,31 +67,31 @@ const SkillsSection = () => {
               Skills & Technologies
             </h2>
             <p className="text-muted-foreground mt-4 max-w-2xl mx-auto">
-              A comprehensive toolkit for turning complex data into actionable business insights
+              Data analysis, machine learning and AI engineering
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {skillCategories.map((category, index) => (
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+            {skillCategories.map((category) => (
               <div
                 key={category.title}
                 data-reveal=""
                 data-lift=""
-                className="group p-6 bg-card rounded-2xl border border-border hover:border-primary/50 card-lift shimmer-border"
+                className="group p-3 md:p-4 bg-card rounded-2xl border border-border hover:border-primary/50 card-lift shimmer-border"
               >
                 <div
-                  className={`w-14 h-14 rounded-xl bg-gradient-to-br flex items-center justify-center mb-5 group-hover:scale-125 group-hover:rotate-6 transition-transform duration-500 shadow-lg`}
+                  className={`w-9 h-9 rounded-xl bg-gradient-to-br flex items-center justify-center mb-2 group-hover:scale-125 group-hover:rotate-6 transition-transform duration-500 shadow-sm`}
                 >
-                  <category.icon className="text-white" size={28} />
+                  <category.icon className="text-white" size={20} />
                 </div>
-                <h3 className="text-lg font-semibold text-foreground mb-3">
+                <h3 className="text-sm md:text-base font-semibold text-foreground mb-2">
                   {category.title}
                 </h3>
-                <div className="flex flex-wrap gap-2">
+                <div className="flex flex-wrap gap-1">
                   {category.skills.map((skill) => (
                     <span
                       key={skill}
-                      className="px-3 py-1 bg-secondary text-secondary-foreground text-sm rounded-full"
+                      className="px-2 py-1 bg-secondary text-secondary-foreground text-xs rounded-lg"
                     >
                       {skill}
                     </span>

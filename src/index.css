@@ -105,6 +105,7 @@
     overflow: hidden;
   }
   .shimmer-border::before {
+    pointer-events: none;
     content: "";
     position: absolute;
     inset: 0;
@@ -152,7 +153,6 @@ main>section:first-child h2{height:2.6em}
  #contact a[href^="mailto:"]{overflow-wrap:anywhere;padding:12px;gap:8px}
  #contact input,#contact textarea{font-size:16px}
  #dashboard button{min-height:44px}
- #projects .p-5{padding:1rem}
  #projects a{white-space:normal;height:auto;min-height:44px;text-align:center}
  body{padding-bottom:76px;background:hsl(var(--background))}
 }
@@ -207,8 +207,8 @@ footer{content-visibility:auto;contain-intrinsic-block-size:auto 56px}
 main>section:first-child:not(.in-frame) .animate-gradient::after{animation-play-state:paused}
 @media(prefers-reduced-motion:reduce){main h1 .animate-gradient::after{animation:none;opacity:0}}
 main>section:not(:first-child){content-visibility:auto;contain-intrinsic-block-size:auto 840px}
-#projects{contain-intrinsic-block-size:auto 3160px}
-@media(max-width:767px){#projects{contain-intrinsic-block-size:auto 5840px}}
+#projects{contain-intrinsic-block-size:auto 1670px}
+@media(max-width:767px){#projects{contain-intrinsic-block-size:auto 3100px}}
 #contact:not(.entered) .animate-pulse-glow{animation-play-state:paused}
 
 html:root {
@@ -226,3 +226,22 @@ html:root {
   --input: var(--border);
 }
 #skills .bg-gradient-to-br{background-image:var(--gradient-primary)}
+
+.project-details{font-size:14px;color:hsl(var(--primary))}
+.project-details summary{cursor:pointer;line-height:44px;font-weight:600}
+.project-actions{display:flex;align-items:center;gap:12px;margin-top:auto;border-top:1px solid hsl(var(--border));padding-top:6px;flex-wrap:wrap}
+.project-actions a{display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:600;color:hsl(var(--primary))}
+.project-actions a:last-child{margin-left:auto;padding:0 12px;gap:6px}
+.project-actions a:hover{text-decoration:underline}
+#skills .grid>*{min-width:0;overflow-wrap:anywhere}
+@media(max-width:480px){
+ #projects .p-4{padding:10px 12px}
+ #projects h3{margin-bottom:4px;line-height:1.3}
+ #projects .project-actions{gap:8px;padding-top:3px}
+ #projects .project-actions a{font-size:13px}
+ #projects .project-actions a:last-child{padding:0 6px;gap:4px}
+ #skills .grid{gap:8px}
+ #skills .group{padding:10px}
+ #skills h2,#projects h2{font-size:26px}
+}
+@media(max-width:354px){#projects .project-actions a svg{display:none}}
