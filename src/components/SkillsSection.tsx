@@ -12,37 +12,31 @@ const skillCategories = [
     title: "Data Analysis",
     icon: BarChart3,
     skills: ["Python", "SQL", "Excel", "Statistics"],
-    color: "from-blue-500 to-indigo-500",
   },
   {
     title: "Data Visualization",
     icon: LineChart,
     skills: ["Power BI", "Tableau"],
-    color: "from-indigo-500 to-purple-500",
   },
   {
     title: "Machine Learning",
     icon: Brain,
     skills: ["Scikit-learn", "TensorFlow"],
-    color: "from-purple-500 to-pink-500",
   },
   {
     title: "Cloud Platforms",
     icon: Cloud,
     skills: ["AWS", "Azure"],
-    color: "from-cyan-500 to-blue-500",
   },
   {
     title: "Databases",
     icon: Database,
     skills: ["MySQL", "PostgreSQL", "MongoDB"],
-    color: "from-emerald-500 to-teal-500",
   },
   {
     title: "Soft Skills",
     icon: MessageSquare,
     skills: ["Communication", "Critical Thinking", "Presentation"],
-    color: "from-orange-500 to-amber-500",
   },
 ];
 
@@ -76,7 +70,7 @@ const SkillsSection = () => {
                 className="group p-6 bg-card rounded-2xl border border-border hover:border-primary/50 card-lift shimmer-border"
               >
                 <div
-                  className={`w-14 h-14 rounded-xl bg-gradient-to-br ${category.color} flex items-center justify-center mb-5 group-hover:scale-125 group-hover:rotate-6 transition-transform duration-500 shadow-lg`}
+                  className={`w-14 h-14 rounded-xl bg-gradient-to-br flex items-center justify-center mb-5 group-hover:scale-125 group-hover:rotate-6 transition-transform duration-500 shadow-lg`}
                 >
                   <category.icon className="text-white" size={28} />
                 </div>

@@ -13,8 +13,15 @@ menu.onclick = () => toggleMenu(false);
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && !menu.hidden) {toggleMenu(false);trigger.focus()}
 });
-function sticky(){nav.classList.toggle('scrolled',scrollY>20)}
-sticky();
+let scrolled=false;
+function sticky(){
+  const next=scrollY>20;
+  if(next!==scrolled){
+    scrolled=next;
+    nav.classList.toggle('scrolled',next);
+  }
+}
+requestAnimationFrame(sticky);
 addEventListener('scroll',sticky,{passive:true});
 
 const hero=$('main>section');
@@ -22,30 +29,41 @@ const heading=$('main h2 [aria-hidden]');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const prefix=heading.firstChild;
 const word=heading.querySelector('.gradient-text');
-let role=0, deleting=false, timer;
+let role=0, deleting=false, timer, visible=false;
 function type(){
   if(!deleting && word.textContent===ROLES[role]) deleting=true;
   if(deleting && !word.textContent){
     role=(role+1)%ROLES.length;
-    prefix.textContent=role===1?"I'm an ":"I'm a ";
+    prefix.data=role===1?"I'm an ":"I'm a ";
     deleting=false;
   }
-  word.textContent=ROLES[role].slice(0,word.textContent.length+(deleting?-1:1));
+  word.firstChild.data=ROLES[role].slice(0,word.textContent.length+(deleting?-1:1));
   timer=setTimeout(type,deleting?55:word.textContent===ROLES[role]?1800:95);
 }
 function motion(){
   clearTimeout(timer);
   heading.hidden=reduced.matches;
   heading.previousElementSibling.classList.toggle('sr-only',!reduced.matches);
-  if(!reduced.matches && hero.classList.contains('in-frame')) timer=setTimeout(type,1800);
+  if(!reduced.matches && visible && !document.hidden) timer=setTimeout(type,1800);
 }
 reduced.addEventListener('change',motion);
+document.addEventListener('visibilitychange',motion);
 const observer=new IntersectionObserver(entries=>entries.forEach(({target,isIntersecting})=>{
-  if(target===hero){hero.classList.toggle('in-frame',isIntersecting);motion()}
+  if(target===hero){visible=isIntersecting;hero.classList.toggle('in-frame',visible);motion()}
   else target.classList.toggle('entered',isIntersecting);
 }));
 observer.observe(hero);
-document.querySelectorAll('[data-reveal],#dashboard,#contact').forEach(el=>observer.observe(el));
+// Don't force layout of descendants in sections skipped by content-visibility.
+const nearby=new IntersectionObserver(entries=>{
+  for(const {target,isIntersecting} of entries){
+    for(const card of target.querySelectorAll('[data-reveal]')){
+      if(isIntersecting) observer.observe(card);
+      else {observer.unobserve(card);card.classList.remove('entered')}
+    }
+  }
+},{rootMargin:'240px 0px'});
+document.querySelectorAll('main>section:not(:first-child)').forEach(el=>nearby.observe(el));
+for(const el of document.querySelectorAll('footer,#dashboard,#contact')) observer.observe(el);
 
 const filters=[...document.querySelectorAll('#dashboard [aria-pressed]')];
 const list=$('#dashboard [aria-live]');

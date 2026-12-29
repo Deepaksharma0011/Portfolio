@@ -1,3 +1,5 @@
+import chart from "@/assets/chart.webp";
+import chartLarge from "@/assets/chartlarge.webp";
 import { Github, FileSearch, BarChart3, Hand, Smile, Plane, Activity, TrendingUp, MessageSquare } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
@@ -8,7 +10,6 @@ const projects = [
     description: "Which skills do US employers look for in data analysts? I cleaned and analyzed 60,000+ Google Jobs postings and built a Power BI dashboard to compare roles, salaries and remote work.",
     impact: "SQL, Python, Excel, Tableau and Power BI ranked among the most requested skills.",
     tools: ["Python", "Pandas", "Power BI", "Matplotlib"],
-    color: "from-blue-600 to-cyan-600",
     repo: "https://github.com/Deepaksharma0011/Job-Market-Analyzer",
     dashboard: "https://drive.google.com/file/d/1eBMlE2RQsP7x1yE3zWzmn3Xj_D3ffN-e/view?usp=sharing",
   },
@@ -18,7 +19,6 @@ const projects = [
     description: "To compare resumes with a job description, I built a screening assistant that removes selected personal details, encodes the text and calculates cosine similarity.",
     impact: "Supports PDF, DOCX and TXT resumes and generates match explanations and interview questions for human review.",
     tools: ["Python", "NLP", "Sentence Transformers", "scikit-learn"],
-    color: "from-indigo-600 to-violet-500",
     repo: "https://github.com/Deepaksharma0011/RECRUITLENS-AI",
   },
   {
@@ -28,7 +28,6 @@ const projects = [
       "Developed a real-time hand gesture recognition system using OpenCV and MediaPipe to control system actions through intuitive hand movements, enabling touch-free human-computer interaction.",
     impact: "Enables touch-free, accessible device control",
     tools: ["Python", "OpenCV", "MediaPipe", "Computer Vision"],
-    color: "from-blue-500 to-indigo-600",
     repo: "https://github.com/Deepaksharma0011/hand-gesture-controller",
   },
   {
@@ -38,7 +37,6 @@ const projects = [
       "Built a deep learning model using CNNs and TensorFlow to detect human emotions from facial expressions in real time, supporting use cases in customer experience and mental wellness analytics.",
     impact: "Classifies facial expressions from live video frames.",
     tools: ["Python", "TensorFlow", "Keras", "CNN", "OpenCV"],
-    color: "from-indigo-500 to-purple-600",
     repo: "https://github.com/Deepaksharma0011/Face-Emotion-Detection",
   },
   {
@@ -48,7 +46,6 @@ const projects = [
       "Performed end-to-end data analysis on large-scale airline datasets to uncover delay patterns, root causes, and operational inefficiencies, delivering actionable insights through interactive visualizations.",
     impact: "Compares delay patterns to identify where delays concentrate.",
     tools: ["Python", "Pandas", "Matplotlib", "Seaborn", "EDA"],
-    color: "from-purple-500 to-pink-600",
     repo: "https://github.com/Deepaksharma0011/Airline-Delay-Analysis",
   },
   {
@@ -58,7 +55,6 @@ const projects = [
       "Analyzed global COVID-19 datasets to track infection trends, recovery rates, and regional impact, transforming raw pandemic data into clear, actionable visual insights.",
     impact: "Turns pandemic data into clear public-health insights",
     tools: ["Python", "Pandas", "NumPy", "Matplotlib", "Seaborn", "EDA"],
-    color: "from-pink-500 to-rose-600",
     repo: "https://github.com/Deepaksharma0011/COVID-19-Analysis",
   },
   {
@@ -68,7 +64,6 @@ const projects = [
       "Built a deep learning LSTM model to predict TCS stock prices using 5 years of historical data. Forecasted next 30 days of stock prices with RMSE, MAE, R\u00b2 evaluation.",
     impact: "Evaluates forecasts with RMSE, MAE and R².",
     tools: ["Python", "TensorFlow", "Keras", "LSTM", "yfinance", "Pandas", "Matplotlib"],
-    color: "from-emerald-500 to-green-600",
     repo: "https://github.com/Deepaksharma0011/CODING-SAMURAI-INTERNSHIP-TASK",
   },
   {
@@ -78,7 +73,6 @@ const projects = [
       "Performed sentiment analysis on 74,000+ real tweets. Classified tweets as Positive, Negative, or Neutral using TF-IDF vectorization and Logistic Regression.",
     impact: "Compares positive, neutral and negative sentiment across tweets.",
     tools: ["Python", "NLTK", "TextBlob", "TF-IDF", "Scikit-learn", "WordCloud", "Seaborn"],
-    color: "from-sky-500 to-blue-600",
     repo: "https://github.com/Deepaksharma0011/CODING-SAMURAI-INTERNSHIP-TASK",
   },
 ];
@@ -114,11 +108,11 @@ const ProjectsSection = () => {
                 className="group flex flex-col relative bg-card rounded-2xl border border-border overflow-hidden card-lift shimmer-border focus-within:ring-2 focus-within:ring-primary focus-within:ring-offset-2 focus-within:ring-offset-background"
               >
                 <div
-                  className={`project-cover h-32 md:h-36 bg-gradient-to-br ${project.color} flex items-center justify-center relative overflow-hidden`}
+                  className={`project-cover h-32 md:h-36 flex items-center justify-center relative overflow-hidden`}
                 >
                   {project.dashboard ? (
                     <a href="/job-market.png" target="_blank" rel="noopener noreferrer" className="absolute inset-0 bg-white">
-                      <img width="860" height="484" decoding="async" loading="lazy" className="w-full h-full object-contain" src="/skills-preview.webp" alt="Enlarge filtered Power BI dashboard showing 192 jobs" />
+                      <img width="860" height="484" decoding="async" loading="lazy" className="w-full h-full object-contain" src={chartLarge} fetchPriority="low" srcSet={`${chart} 516w, ${chartLarge} 860w`} sizes="(max-width: 767px) 228px, 256px" alt="Enlarge filtered Power BI dashboard showing 192 jobs" />
                     </a>
                   ) : <project.icon
                     className="text-white/90 group-hover:scale-125 group-hover:rotate-12 transition-all duration-500"
@@ -169,7 +163,6 @@ const ProjectsSection = () => {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`View on GitHub – ${project.title}`}
-                      className="before:absolute before:inset-0 before:content-[''] before:z-0 before:rounded-2xl"
                     >
                       <Github size={16} className="mr-2" />
                       View on GitHub

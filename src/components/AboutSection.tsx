@@ -1,4 +1,5 @@
 import { GraduationCap, Target, Sparkles } from "lucide-react";
+import smallPhoto from "@/assets/portrait.webp";
 import profilePhoto from "@/assets/headshot.webp";
 
 
@@ -31,7 +32,9 @@ const AboutSection = () => {
                 <div className="absolute inset-0 rounded-2xl bg-primary/30 blur-2xl -z-10" />
                 <div className="w-full aspect-square rounded-2xl overflow-hidden border-4 border-primary/20 shadow-xl">
                   <img 
-                    width={760} height={507} loading="lazy" decoding="async" src={profilePhoto}
+                    width={760} height={507} loading="lazy" decoding="async" src={profilePhoto} fetchPriority="low"
+                    srcSet={`${smallPhoto} 570w, ${profilePhoto} 760w`}
+                    sizes="(max-width: 767px) 145vw, (max-width: 1030px) 68vw, 760px"
                     alt="Deepak Sharma - Data Analyst & AI Engineer" 
                     className="w-full h-full object-cover"
                   />

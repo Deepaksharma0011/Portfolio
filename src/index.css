@@ -78,15 +78,6 @@
     box-shadow: var(--shadow-glow);
   }
 
-  .animate-fade-up {
-    animation: fadeUp 0.6s ease-out forwards;
-  }
-
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(20px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
   /* Floating blob */
   .animate-float {
     animation: float 7s ease-in-out infinite;
@@ -97,16 +88,6 @@
   @keyframes float {
     0%, 100% { transform: translate(0, 0) scale(1); }
     50% { transform: translate(20px, -30px) scale(1.05); }
-  }
-
-  /* Animated gradient text */
-  .animate-gradient {
-    background-size: 200% 200%;
-    animation: gradientShift 6s ease infinite;
-  }
-  @keyframes gradientShift {
-    0%, 100% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
   }
 
   /* Card hover lift + glow */
@@ -193,9 +174,9 @@ main [data-sway],main [data-rise]{animation-play-state:paused}
 main .entered [data-sway],main .entered [data-rise]{animation-play-state:running}
 main .animate-bounce{animation-iteration-count:3}
 main .blur-3xl{filter:none;background:radial-gradient(closest-side,hsl(var(--primary)/.1),transparent)}
-main>section:first-child:not(.in-frame) *{animation-play-state:paused}
+main>section:first-child:not(.in-frame) :is(.animate-float,.animate-float-slow,.animate-pulse,.animate-bounce,.animate-pulse-glow,svg){animation-play-state:paused}
 @media(max-width:767px){
- main .animate-float,main .animate-float-slow{animation-iteration-count:1}
+ main>section:first-child .animate-float,main>section:first-child .animate-float-slow{animation-iteration-count:infinite}
 }
 html:root{--gradient-primary:linear-gradient(104deg,hsl(var(--primary)),hsl(var(--end)))}
 nav.scrolled,nav:has([aria-expanded=true]){background:hsl(var(--background)/.98);padding-block:10px}
@@ -205,11 +186,6 @@ main>section:first-child .blur-3xl:nth-child(2){background:radial-gradient(close
 main>section:first-child .trace{color:hsl(var(--end))}
 main>section:first-child .inline-block.rounded-full{color:hsl(var(--end));background:hsl(var(--end)/.09)}
 main>section:first-child .inline-block.rounded-full:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor;margin:0 9px 2px 0}
-@media(max-width:767px){
- main>section:first-child .animate-pulse-glow{animation:softGlow 3.2s ease-in-out infinite}
- main>section:first-child .animate-float,main>section:first-child .animate-float-slow{animation-iteration-count:infinite}
- @keyframes softGlow{50%{scale:1.012}}
-}
 #mobile-nav{max-height:calc(100svh - 72px);overflow:auto}
 #mobile-nav[hidden]{display:none}
 #projects .group:nth-child(even) .project-cover{background-image:linear-gradient(120deg,hsl(var(--end)),hsl(var(--primary)))}
